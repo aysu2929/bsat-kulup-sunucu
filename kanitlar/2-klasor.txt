@@ -1,0 +1,2 @@
+drwxrwxr-x 2 user kulup 4096 Dec 10 18:37 /srv/kulup
+kulup:x:1001:user
