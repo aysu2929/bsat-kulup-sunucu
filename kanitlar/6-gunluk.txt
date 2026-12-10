@@ -1,0 +1,10 @@
+Dec 10 18:52:34 DESKTOP-2QU4TJQ systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+Dec 10 18:52:34 DESKTOP-2QU4TJQ systemd[1]: nginx.service: Deactivated successfully.
+Dec 10 18:52:34 DESKTOP-2QU4TJQ systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+Dec 10 18:52:34 DESKTOP-2QU4TJQ systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 10 18:52:34 DESKTOP-2QU4TJQ systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+127.0.0.1 - - [10/Dec/2026:18:52:03 +0300] "GET /wpad.dat HTTP/1.1" 404 197 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+127.0.0.1 - - [10/Dec/2026:18:52:03 +0300] "GET /wpad.dat HTTP/1.1" 404 197 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+::1 - - [10/Dec/2026:19:15:14 +0300] "GET / HTTP/1.1" 200 411 "-" "curl/8.18.0"
+::1 - - [10/Dec/2026:19:34:49 +0300] "GET / HTTP/1.1" 200 411 "-" "curl/8.18.0"
+::1 - - [10/Dec/2026:19:38:44 +0300] "HEAD / HTTP/1.1" 200 0 "-" "curl/8.18.0"
