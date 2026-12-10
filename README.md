@@ -1,25 +1,18 @@
 # Bilişim Kulübü Duyuru Sunucusu
 
-Bu proje, Ubuntu üzerinde Nginx web sunucusu, Linux kullanıcı/grup izin yönetimi, Bash betik programlama ve `cron` zamanlanmış görevleri kullanılarak oluşturulmuş otomatik duyuru yayınlama sistemidir.
+- **Hazırlayan:** Aysu Tarım
+- **Yayın Portu:** 8028
 
-## Sistem ve Sunucu Yapılandırması
+## Yapılan Adımlar
 
-- **Web Sunucusu:** Nginx (`8028` portu üzerinden yayın yapar)
-- **Web Kök Dizini:** `/srv/kulup`
-- **Grup ve İzinler:** `kulup` grubu oluşturulmuş, dizin sahipliği `user:kulup` ve izinleri `775` (`drwxrwxr-x`) olarak ayarlanmıştır.
-- **Güvenlik Duvarı (`ufw`):** Etkinleştirilmiş; SSH (`22/tcp`) ve web sunucusu (`8028/tcp`) bağlantıları dışındaki gelen trafik engellenmiştir.
+- **Adım 1 (Makine Bilgileri):** `free`, `df`, `nproc` ve `ip` komutları kullanılarak sistemin bellek miktarı, disk doluluk oranı, işlemci çekirdek sayısı ve ağ arayüzü IP bilgileri incelendi.
+- **Adım 2 (Kulüp Klasörü ve İzinler):** `kulup` grubu oluşturularak kullanıcı bu gruba eklendi; `/srv/kulup` dizininin sahipliği `user:kulup` ve izinleri `775` (`drwxrwxr-x`) olarak ayarlandı.
+- **Adım 3 (Web Sunucusu):** Nginx kuruldu, varsayılan site yapılandırması `8028` portundan ve `/srv/kulup` dizininden yayın yapacak şekilde düzenlenip servis etkinleştirildi.
+- **Adım 4 (Duyuru Betiği ve Cron):** `duyurular.txt` dosyasındaki satırları okuyup tarih ve duyuru sayısıyla `/srv/kulup/index.html` dosyasını üreten `duyuru.sh` betiği yazıldı ve `cron` ile 5 dakikada bir çalışacak şekilde zamanlandı.
+- **Adım 5 (Ağ Kontrolü):** `ss` komutu ile `8028` portunun dinlendiği doğrulandı, `curl -I` ve web tarayıcısı üzerinden sayfanın `200 OK` yanıtıyla sunulduğu test edildi.
+- **Adım 6 (Günlükler):** `journalctl` ile Nginx servis günlükleri ve `/var/log/nginx/access.log` üzerinden HTTP erişim kayıtları incelendi.
+- **Adım 7 (Yedekleme):** `~/yedek` dizini oluşturularak `/srv/kulup` klasörü `tar` komutuyla tarihli `.tar.gz` arşivi biçiminde yedeklendi ve içeriği doğrulandı.
 
-## Otomasyon İşleyişi
+## Yapay Zekâ Kullanımı
 
-- **`duyurular.txt`:** Kulüp duyurularının her satırda bir duyuru olacak şekilde tutulduğu metin dosyasıdır.
-- **`duyuru.sh`:** `duyurular.txt` dosyasındaki satır sayısını ve güncel sistem tarih/saatini alarak `/srv/kulup/index.html` sayfasını otomatik üreten çalıştırılabilir Bash betiğidir.
-- **`cron` Görevi:** `* * * * *` zamanlaması ile `duyuru.sh` betiğini her dakika otomatik çalıştırır. `duyurular.txt` dosyasına yeni bir satır eklendiğinde `http://localhost:8028` adresi müdahale gerekmeden güncellenir.
-
-## Depo ve Kanıt Dosyaları
-
-- `duyurular.txt` ve `duyuru.sh`: Duyuru kaynağı ve HTML üretim betiği
-- `kanitlar/1-makine.txt`: Sistem ve donanım bilgileri
-- `kanitlar/2-klasor.txt`: `/srv/kulup` dizin izinleri ve `kulup` grup bilgisi
-- `kanitlar/3-nginx.txt` & `kanitlar/3-nginx-ayar.txt`: Nginx servis durumu ve `8028` port yapılandırması
-- `kanitlar/4-cron.txt`: `crontab` kaydı ve otomatik üretilen HTML çıktısı
-- `kanitlar/5-ag.txt`: Dinlenen port (`8028`) ve aktif `ufw` kuralları
+Adımlardaki komut sözdizimlerini doğrulamak, WSL ortamında karşılaşılan servis ve paket eksikliklerini gidermek ve oluşturulan kanıt dosyalarının ödev yönergesiyle uyumluluğunu kontrol etmek amacıyla yapay zekâ desteğinden yararlanıldı.
