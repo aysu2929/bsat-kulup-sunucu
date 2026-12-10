@@ -1,11 +1,12 @@
-tcp   LISTEN 0      511           0.0.0.0:8028      0.0.0.0:*   
-tcp   LISTEN 0      511              [::]:8028         [::]:*   
-Status: active
-
-To                         Action      From
---                         ------      ----
-22/tcp                     ALLOW       Anywhere                  
-8028/tcp                   ALLOW       Anywhere                  
-22/tcp (v6)                ALLOW       Anywhere (v6)             
-8028/tcp (v6)              ALLOW       Anywhere (v6)             
+LISTEN 0      511           0.0.0.0:8028      0.0.0.0:*   
+LISTEN 0      511              [::]:8028         [::]:*   
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Thu, 10 Dec 2026 16:38:44 GMT
+Content-Type: text/html
+Content-Length: 411
+Last-Modified: Thu, 10 Dec 2026 16:38:01 GMT
+Connection: keep-alive
+ETag: "6b1ad569-19b"
+Accept-Ranges: bytes
 
