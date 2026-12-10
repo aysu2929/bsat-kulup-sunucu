@@ -1,0 +1,11 @@
+tcp   LISTEN 0      511           0.0.0.0:8028      0.0.0.0:*   
+tcp   LISTEN 0      511              [::]:8028         [::]:*   
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       Anywhere                  
+8028/tcp                   ALLOW       Anywhere                  
+22/tcp (v6)                ALLOW       Anywhere (v6)             
+8028/tcp (v6)              ALLOW       Anywhere (v6)             
+
